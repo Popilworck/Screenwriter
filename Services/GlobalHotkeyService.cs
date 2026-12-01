@@ -29,7 +29,7 @@ public sealed class GlobalHotkeyService : IDisposable
         IsRegistered = NativeMethods.RegisterHotKey(
             _source.Handle,
             ToggleHotkeyId,
-            NativeMethods.MOD_CONTROL | NativeMethods.MOD_ALT | NativeMethods.MOD_NOREPEAT,
+            NativeMethods.MOD_ALT | NativeMethods.MOD_SHIFT | NativeMethods.MOD_NOREPEAT,
             NativeMethods.VK_D);
 
         return IsRegistered;

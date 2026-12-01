@@ -82,11 +82,11 @@ public partial class App : Application
 
         if (hotkeyOk)
         {
-            _overlayWindow.ShowToast("Screenwriter active — Esc to hide, Ctrl+Alt+D to toggle");
+            _overlayWindow.ShowToast("Screenwriter active — Esc to hide, Alt+Shift+D to toggle");
         }
         else
         {
-            _overlayWindow.ShowToast("Screenwriter active — Ctrl+Alt+D in use; click tray icon to toggle");
+            _overlayWindow.ShowToast("Screenwriter active — Alt+Shift+D in use; click tray icon to toggle");
         }
     }
 
@@ -583,7 +583,7 @@ public partial class App : Application
     {
         string text =
             "Global Hotkey:\n" +
-            "  Ctrl + Alt + D       Toggle drawing overlay\n\n" +
+            "  Alt + Shift + D      Toggle drawing overlay\n\n" +
             "Tools:\n" +
             "  1  Pen               5  Line (Shift: snap 45°)\n" +
             "  2  Highlighter       6  Rectangle (Shift: square)\n" +

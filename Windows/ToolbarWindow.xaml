@@ -192,7 +192,7 @@
             <Border Width="1" Height="22" Margin="6,0" Background="#33FFFFFF"/>
 
             <!-- Hide / Return to Desktop -->
-            <Button x:Name="BtnHide" Style="{StaticResource ToolButtonStyle}" Click="BtnHide_Click" ToolTip="Hide Drawing Overlay (Esc / Ctrl+Alt+D)">
+            <Button x:Name="BtnHide" Style="{StaticResource ToolButtonStyle}" Click="BtnHide_Click" ToolTip="Hide Drawing Overlay (Esc / Alt+Shift+D)">
                 <Path Width="14" Height="14" Stretch="Uniform" Stroke="#F87171" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                       Data="M5,5 L19,19 M19,5 L5,19"/>
             </Button>

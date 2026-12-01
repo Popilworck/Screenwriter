@@ -25,7 +25,7 @@ public sealed class TrayIconService : IDisposable
         (_icon, _hIcon) = CreatePenTrayIcon();
 
         var menu = new WinForms.ContextMenuStrip();
-        menu.Items.Add("Toggle Drawing  (Ctrl+Alt+D)", null, (_, _) => ToggleOverlayRequested?.Invoke());
+        menu.Items.Add("Toggle Drawing  (Alt+Shift+D)", null, (_, _) => ToggleOverlayRequested?.Invoke());
         menu.Items.Add(new WinForms.ToolStripSeparator());
         menu.Items.Add("Whiteboard Mode", null, (_, _) => WhiteboardRequested?.Invoke());
         menu.Items.Add("Blackboard Mode", null, (_, _) => BlackboardRequested?.Invoke());
@@ -38,7 +38,7 @@ public sealed class TrayIconService : IDisposable
         _notifyIcon = new WinForms.NotifyIcon
         {
             Icon = _icon,
-            Text = "Screenwriter — Click or press Ctrl+Alt+D to draw",
+            Text = "Screenwriter — Click or press Alt+Shift+D to draw",
             ContextMenuStrip = menu,
             Visible = true
         };

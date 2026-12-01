@@ -26,7 +26,7 @@ Built with **C# / .NET 9 WPF** with zero external NuGet dependencies and publish
 ### Boards, Screenshots & Tray Workflow
 - **Whiteboard (`W`) & Blackboard (`B`)** — Instant full-screen clean writing surfaces with automatic black/white ink contrast switching.
 - **Clean Screenshots (`Ctrl+Shift+C` / `Ctrl+S`)** — Copy to clipboard or save as PNG/JPG while automatically hiding the floating toolbar.
-- **System Tray, Global Hotkey & Single Instance** — Runs quietly in the system tray. Press **`Ctrl+Alt+D`**, click the tray icon, or re-launch `Screenwriter.exe` to summon the overlay without spawning duplicate instances.
+- **System Tray, Global Hotkey & Single Instance** — Runs quietly in the system tray. Press **`Alt+Shift+D`**, click the tray icon, or re-launch `Screenwriter.exe` to summon the overlay without spawning duplicate instances.
 - **Floating Draggable Toolbar** — Compact, Per-Monitor DPI-aware dark toolbar that stays out of your way and hides from `Alt+Tab`.
 
 ---
@@ -36,7 +36,7 @@ Built with **C# / .NET 9 WPF** with zero external NuGet dependencies and publish
 1. Download **`Screenwriter.exe`** from the [Releases](https://github.com/Popilworck/Screenwriter/releases) page.
    - Requires Windows 10/11 (x64) and the [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/9.0).
 2. Run `Screenwriter.exe` — drawing mode activates immediately.
-3. Press **`Esc`** to hide the overlay back to the system tray, and **`Ctrl+Alt+D`** anytime to bring it back.
+3. Press **`Esc`** to hide the overlay back to the system tray, and **`Alt+Shift+D`** anytime to bring it back.
 
 ---
 
@@ -44,7 +44,7 @@ Built with **C# / .NET 9 WPF** with zero external NuGet dependencies and publish
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Ctrl + Alt + D` | Global hotkey — toggle drawing overlay from anywhere |
+| `Alt + Shift + D` | Global hotkey — toggle drawing overlay from anywhere |
 | `Esc` | Hide drawing overlay (stays running in system tray) |
 | `1` – `8` | Pen, Highlighter, Laser, Arrow, Line, Rectangle, Ellipse, Text |
 | `E` | Object Eraser |
@@ -94,7 +94,7 @@ Screenwriter/
 │   ├── LaserStroke.cs                   # Glowing time-fading laser trail
 │   └── StabilizationMode.cs             # Off / Smooth / Strong stabilizer modes
 ├── Services/
-│   ├── GlobalHotkeyService.cs           # Win32 RegisterHotKey (Ctrl+Alt+D)
+│   ├── GlobalHotkeyService.cs           # Win32 RegisterHotKey (Alt+Shift+D)
 │   ├── HandwritingRecognitionService.cs # Windows offline Ink recognizer + spatial clustering
 │   ├── ScreenshotService.cs             # Multi-monitor screen capture, clipboard & PNG/JPG save
 │   ├── ShapeRecognizer.cs               # Geometric line, arrow, circle/ellipse, rectangle/square snapper
