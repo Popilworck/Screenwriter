@@ -53,6 +53,7 @@ public sealed class AnnotationCanvas : Canvas
     public double CurrentThickness { get; set; } = 4.5;
     public StabilizationMode StabilizationMode { get; set; } = StabilizationMode.Smooth;
     public bool AutoShapeEnabled { get; set; } = true;
+    public bool ScribbleToEraseEnabled { get; set; } = true;
     public bool HandwritingToTextEnabled { get; set; }
     public bool IsHandwritingRecognitionAvailable => _recognitionService.IsAvailable;
     public bool HasPendingRecognition => _pendingRecognitionStrokes.Count > 0;
@@ -79,6 +80,7 @@ public sealed class AnnotationCanvas : Canvas
     public event Action<double>? BrushSizeChanged;
     public event Action<string>? ShapeSnapped;
     public event Action<string>? HandwritingRecognized;
+    public event Action<int>? ScribbleErased;
 
     public AnnotationCanvas()
     {
@@ -646,6 +648,33 @@ public sealed class AnnotationCanvas : Canvas
                 foreach (var pt in tail)
                 {
                     freehand.AddPoint(pt, 0.78);
+                }
+
+                // GoodNotes-style Scribble-to-Erase: scratching back-and-forth over existing ink erases it
+                if (!freehand.IsHighlighter && ScribbleToEraseEnabled && _items.Count > 0)
+                {
+                    var erased = ScribbleEraseDetector.DetectErasedItems(_rawPenPoints, _items, CurrentThickness);
+                    if (erased.Count > 0)
+                    {
+                        foreach (var (_, erasedItem) in erased)
+                        {
+                            if (erasedItem is FreehandAnnotation fh)
+                            {
+                                _pendingRecognitionStrokes.Remove(fh);
+                            }
+                        }
+
+                        if (_pendingRecognitionStrokes.Count == 0)
+                        {
+                            _recognitionTimer.Stop();
+                        }
+
+                        _history.PushAndExecute(new EraseAnnotationsAction(erased), _items);
+                        StateChanged?.Invoke();
+                        ScribbleErased?.Invoke(erased.Count);
+                        InvalidateVisual();
+                        return;
+                    }
                 }
 
                 if (freehand.Points.Count >= 3 && StabilizationMode != StabilizationMode.Off)

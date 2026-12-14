@@ -113,6 +113,11 @@ public partial class App : Application
         {
             _overlayWindow.ShowToast($"Converted {summary} — Ctrl+Z to keep handwriting");
         };
+        canvas.ScribbleErased += count =>
+        {
+            string noun = count == 1 ? "item" : "items";
+            _overlayWindow.ShowToast($"Scribble erased {count} {noun} — Ctrl+Z to undo");
+        };
 
         _overlayWindow.PreviewKeyDown += HandleKeyDown;
         _toolbarWindow.PreviewKeyDown += HandleKeyDown;
@@ -282,6 +287,17 @@ public partial class App : Application
         _overlayWindow.ShowToast(canvas.AutoShapeEnabled
             ? "Auto-Shape Snap: ON (pause at end of stroke to snap)"
             : "Auto-Shape Snap: OFF");
+    }
+
+    private void ToggleScribbleErase()
+    {
+        if (_overlayWindow == null) return;
+
+        var canvas = _overlayWindow.Canvas;
+        canvas.ScribbleToEraseEnabled = !canvas.ScribbleToEraseEnabled;
+        _overlayWindow.ShowToast(canvas.ScribbleToEraseEnabled
+            ? "Scribble-to-Erase: ON (scratch over ink to erase)"
+            : "Scribble-to-Erase: OFF");
     }
 
     private void ToggleHandwritingToText()
@@ -527,6 +543,10 @@ public partial class App : Application
                 ToggleAutoShape();
                 e.Handled = true;
                 break;
+            case Key.X:
+                ToggleScribbleErase();
+                e.Handled = true;
+                break;
             case Key.H:
                 ToggleHandwritingToText();
                 e.Handled = true;
@@ -593,6 +613,7 @@ public partial class App : Application
             "Handwriting Assistance:\n" +
             "  S                    Cycle stabilizer (Smooth / Strong / Off)\n" +
             "  A                    Toggle Auto-Shape snap (hold at stroke end)\n" +
+            "  X                    Toggle Scribble-to-Erase (scratch over ink)\n" +
             "  H                    Toggle live Handwriting-to-Text (Enter: now)\n" +
             "  Ctrl+Shift+T         Convert all handwritten ink on screen to text\n\n" +
             "Canvas & Export:\n" +

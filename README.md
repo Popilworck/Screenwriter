@@ -19,6 +19,7 @@ Built with **C# / .NET 9 WPF** with zero external NuGet dependencies and publish
 ### Handwriting Assistance
 - **Real-Time Stroke Stabilization (`S`)** — Cycles between **Smooth** (adaptive StreamLine filter), **Strong** (Lazy-Brush pulled-string tether), and **Off**. Includes corner-preserving post-stroke smoothing and subtle velocity-based calligraphic taper so mouse and trackpad writing looks neat and natural.
 - **Hold-to-Snap Auto-Shape (`A`)** — Write normally without unwanted snapping; pause for ~0.36s at the end of a pen stroke to snap rough **lines, arrows (1-stroke or 2-stroke), circles, ellipses, squares, and rectangles** into crisp geometry. Keep holding to re-aim or resize live, and press `Ctrl+Z` once to revert to the original freehand stroke.
+- **Scribble-to-Erase (`X`)** — GoodNotes-style scratch-out erasing: scribble back-and-forth (horizontally, vertically, diagonally, or in a tight zig-zag) over any ink, shape, or text with the Pen to erase it instantly without switching tools. Never triggers in empty space, and `Ctrl+Z` restores erased items.
 - **Offline Handwriting-to-Text (`H` / `Ctrl+Shift+T`)** — Powered by Windows' built-in offline Ink recognizer (`Windows.UI.Input.Inking`):
   - Toggle **Live Mode (`H`)** to write words naturally and pause ~1s (or press `Enter`) to convert them into crisp text in place.
   - Press **`Ctrl+Shift+T`** anytime to convert all handwritten strokes on screen into clean text blocks, with spatial clustering that preserves separate notes in their original locations.
@@ -51,6 +52,7 @@ Built with **C# / .NET 9 WPF** with zero external NuGet dependencies and publish
 | `M` | Toggle Mouse Pass-Through (click apps underneath) |
 | `S` | Cycle Stroke Stabilizer (Smooth / Strong / Off) |
 | `A` | Toggle Hold-to-Snap Auto-Shape Recognition |
+| `X` | Toggle Scribble-to-Erase (scratch over ink to erase) |
 | `H` | Toggle Live Handwriting-to-Text Mode (`Enter` converts immediately) |
 | `Ctrl + Shift + T` | Convert all handwritten strokes on screen to text |
 | `Mouse Wheel` / `[` `]` | Adjust brush thickness |
@@ -97,6 +99,7 @@ Screenwriter/
 │   ├── GlobalHotkeyService.cs           # Win32 RegisterHotKey (Alt+Shift+D)
 │   ├── HandwritingRecognitionService.cs # Windows offline Ink recognizer + spatial clustering
 │   ├── ScreenshotService.cs             # Multi-monitor screen capture, clipboard & PNG/JPG save
+│   ├── ScribbleEraseDetector.cs         # GoodNotes-style scribble-to-erase gesture detection
 │   ├── ShapeRecognizer.cs               # Geometric line, arrow, circle/ellipse, rectangle/square snapper
 │   ├── SingleInstanceService.cs         # Per-user mutex & tray reactivation signal
 │   ├── StrokeStabilizer.cs              # Real-time EMA/Lazy-Brush + corner-preserving Chaikin smoothing
