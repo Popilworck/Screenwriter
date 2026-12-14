@@ -87,6 +87,15 @@ public static class ScribbleEraseDetector
         double density = totalLength / diag;
         if (density < 2.15) return false;
 
+        // Reject round / smoothly looped shapes (like 'o', '0', double-looped 'o', '8', 'e'):
+        // True scribbles have sharp hairpin direction reversals and alternating turns,
+        // whereas round letters curve smoothly in a consistent loop direction.
+        var (sharpHairpins, windingConsistency) = AnalyzeTurnSharpness(points);
+        if (sharpHairpins < 3 || windingConsistency > 0.58)
+        {
+            return false;
+        }
+
         // Compute 2D PCA principal axis so horizontal, vertical, and diagonal scribbles all work identically
         double meanX = sumX / points.Count;
         double meanY = sumY / points.Count;
@@ -188,6 +197,69 @@ public static class ScribbleEraseDetector
         }
 
         return reversals;
+    }
+
+    /// <summary>
+    /// Measures how many sharp hairpin turns (~120°+) occur along the stroke and how consistently
+    /// the stroke curves in one rotational direction (1.0 = pure circle/loop, ~0.0 = alternating zig-zag).
+    /// </summary>
+    private static (int SharpHairpins, double WindingConsistency) AnalyzeTurnSharpness(IReadOnlyList<Point> points)
+    {
+        var sampled = SampleAlongPath(points, stepPx: 8.0);
+        if (sampled.Count < 4) return (0, 1.0);
+
+        // Build unit tangent vectors for each resampled segment
+        var dirs = new List<Vector>(sampled.Count - 1);
+        for (int i = 1; i < sampled.Count; i++)
+        {
+            Vector v = sampled[i] - sampled[i - 1];
+            double len = v.Length;
+            if (len > 1e-3)
+            {
+                dirs.Add(v / len);
+            }
+        }
+
+        if (dirs.Count < 3) return (0, 1.0);
+
+        double signedSum = 0;
+        double absSum = 0;
+        for (int i = 1; i < dirs.Count; i++)
+        {
+            double cross = dirs[i - 1].X * dirs[i].Y - dirs[i - 1].Y * dirs[i].X;
+            double dot = Math.Clamp(dirs[i - 1].X * dirs[i].X + dirs[i - 1].Y * dirs[i].Y, -1.0, 1.0);
+            double angle = Math.Atan2(cross, dot);
+            signedSum += angle;
+            absSum += Math.Abs(angle);
+        }
+
+        double windingConsistency = absSum > 1e-3 ? Math.Abs(signedSum) / absSum : 1.0;
+
+        // Count distinct sharp hairpin reversals (dot product <= -0.45 => >= ~117 deg turn)
+        // Check both 1-step (tight sharp tip) and 2-step (slightly rounded fast scribble tip)
+        int hairpins = 0;
+        int cooldown = 0;
+        for (int i = 1; i < dirs.Count; i++)
+        {
+            if (cooldown > 0)
+            {
+                cooldown--;
+                continue;
+            }
+
+            double dot1 = dirs[i - 1].X * dirs[i].X + dirs[i - 1].Y * dirs[i].Y;
+            double dot2 = (i + 1 < dirs.Count)
+                ? dirs[i - 1].X * dirs[i + 1].X + dirs[i - 1].Y * dirs[i + 1].Y
+                : 1.0;
+
+            if (dot1 <= -0.45 || dot2 <= -0.58)
+            {
+                hairpins++;
+                cooldown = 2; // prevent double-counting the same corner
+            }
+        }
+
+        return (hairpins, windingConsistency);
     }
 
     private static List<Point> SampleAlongPath(IReadOnlyList<Point> points, double stepPx)
